@@ -1,4 +1,4 @@
-Copyright (c) 2025 Napsugár Virágbolt. All rights reserved.
+Copyright (c) 2025-2026 Napsugár Virágbolt. All rights reserved.
 
 This software, including all source code, assets, designs, user interfaces,
 documentation, and related files (collectively, the "Software"), is the 
