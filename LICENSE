@@ -1,0 +1,79 @@
+Copyright (c) 2025-2026 Napsugár Virágbolt. All rights reserved.
+
+This repository and website (napsugarviragbolt.eu), including all source
+code, text, photographs, graphics, designs, layouts and related files
+(collectively, the "Software"), are the exclusive property of the copyright
+holder, except for the third-party components listed below.
+
+The Software is made available for viewing only. Without the prior written
+permission of the copyright holder, you may NOT:
+
+  1. copy, distribute, publish or share the Software or any part of it;
+  2. modify, adapt or create derivative works based on the Software;
+  3. sell, license, sublicense, rent or otherwise commercialize the Software;
+  4. use the Software, or any part of it, in any other project, product
+     or service;
+  5. reuse any photographs, texts, design elements, layouts or visual
+     concepts contained in the Software.
+
+Nothing in this notice limits the rights that GitHub's Terms of Service
+grant to GitHub users for public repositories (viewing and forking on
+GitHub). Those rights do not include permission to use, publish or
+deploy the Software anywhere else.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+Permission requests: +421 918 627 684 · Hlavná 586/7, 941 31 Dvory nad Žitavou
+
+-------------------------------------------------------------------------------
+Magyarul (tájékoztató jellegű; eltérés esetén az angol szöveg az irányadó):
+
+Minden jog fenntartva. A weboldal forráskódja, szövegei, fotói és dizájnja a
+Napsugár Virágbolt tulajdona. Írásos engedély nélkül tilos másolni, terjeszteni,
+módosítani, más projektben felhasználni vagy értékesíteni. Megtekinteni szabad.
+
+-------------------------------------------------------------------------------
+THIRD-PARTY COMPONENTS / HARMADIK FÉLTŐL SZÁRMAZÓ ELEMEK
+
+These components are NOT covered by the "All rights reserved" notice above.
+They remain under their own licenses:
+
+1. Fraunces typeface (assets/fonts/*.woff2)
+   Copyright 2018 The Fraunces Project Authors
+   (https://github.com/undercasetype/Fraunces)
+   License: SIL Open Font License 1.1. Full text: assets/fonts/OFL.txt
+
+2. Some icon shapes in index.html are based on Feather Icons
+   (https://github.com/feathericons/feather)
+   License: MIT
+
+   The MIT License (MIT)
+
+   Copyright (c) 2013-2023 Cole Bemis
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+3. "Facebook" and the Facebook "f" logo are trademarks of Meta Platforms, Inc.
+   They are used only to link to the shop's own Facebook page.
+
+4. External services loaded by the website (not part of this repository):
+   Web3Forms and hCaptcha (contact form), Google Maps (map, loaded only after
+   the visitor clicks). See adatvedelem.html for the privacy notice.
