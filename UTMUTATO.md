@@ -33,6 +33,12 @@ python scripts/build.py
 python -m http.server -d _site 8000    # majd: http://localhost:8000
 ```
 
+## Jogi dolgok
+
+- **`LICENSE`** – szerzői jogi nyilatkozat (minden jog fenntartva) + a betűtípus és ikonok licence.
+- Ha új külső szolgáltatást teszel az oldalra (pl. Google Analytics, Facebook beágyazás),
+  azt az adatvédelmi tájékoztatóba is be kell írni, és sütiknél hozzájárulás kell.
+
 ## Szöveg módosítása
 
 Az `index.html`-ben a magyar szöveg látható, a szlovák a `data-sk="…"` részben.

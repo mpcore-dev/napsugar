@@ -46,7 +46,7 @@
     const langListeners = [];
     const onLang = (fn) => { langListeners.push(fn); fn(); };
 
-    function applyLang(next) {
+    function applyLang(next, remember) {
         lang = next === 'sk' ? 'sk' : 'hu';
         document.documentElement.lang = lang;
         $$('[data-sk]').forEach((el) => {
@@ -66,7 +66,10 @@
         const meta = $('meta[name="description"]');
         if (meta) meta.content = t('desc');
         langListeners.forEach((fn) => fn());
-        try { localStorage.setItem('lang', lang); } catch (e) { /* privát mód */ }
+        // Csak akkor mentjük, ha a látogató maga választott nyelvet.
+        if (remember) {
+            try { localStorage.setItem('lang', lang); } catch (e) { /* privát mód */ }
+        }
     }
 
     function initialLang() {
@@ -594,6 +597,27 @@
         };
         onLang(() => { if (last) setStatus(...last); });
 
+        // A Web3Forms + hCaptcha szkript csak akkor töltődik be, ha az űrlap közel van
+        // (gyorsabb oldal, és aki nem görget ide, annak adatai nem kerülnek a hCaptchához).
+        let loaded = false;
+        const loadScript = () => {
+            if (loaded) return;
+            loaded = true;
+            const sc = document.createElement('script');
+            sc.src = 'https://web3forms.com/client/script.js';
+            sc.async = true;
+            document.body.appendChild(sc);
+        };
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((en) => {
+                if (en.some((x) => x.isIntersecting)) { io.disconnect(); loadScript(); }
+            }, { rootMargin: '600px 0px' });
+            io.observe(form);
+        } else {
+            loadScript();
+        }
+        form.addEventListener('focusin', loadScript);
+
         form.addEventListener('submit', async (e) => {
             if (!window.fetch) return; // régi böngésző: normál küldés
             e.preventDefault();
@@ -630,7 +654,7 @@
        Indítás
        ===================================================== */
     lang = initialLang();
-    $$('.lang__btn').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+    $$('.lang__btn').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
 
     initHero();
     initHoliday();

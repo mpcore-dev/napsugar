@@ -75,5 +75,4 @@ They remain under their own licenses:
    They are used only to link to the shop's own Facebook page.
 
 4. External services loaded by the website (not part of this repository):
-   Web3Forms and hCaptcha (contact form), Google Maps (map, loaded only after
-   the visitor clicks). See adatvedelem.html for the privacy notice.
+   Web3Forms and hCaptcha (contact form), Google Maps (map).

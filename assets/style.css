@@ -70,10 +70,10 @@ h1, h2, h3, h4 {
     font-family: var(--serif);
     font-weight: 500;
     line-height: 1.15;
-    letter-spacing: -.01em;
-    font-variation-settings: "opsz" 96;
+    letter-spacing: -.005em;
     color: var(--ink);
 }
+h3, h4 { letter-spacing: 0; }
 h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); margin-bottom: 1rem; }
 h3 { font-size: 1.35rem; margin-bottom: .5rem; }
 p + p { margin-top: 1rem; }
@@ -368,19 +368,25 @@ p + p { margin-top: 1rem; }
 /* ---------- Galéria ---------- */
 .gallery {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* régi böngészőknek */
     grid-template-columns: repeat(auto-fill, minmax(min(260px, 45%), 1fr));
     grid-auto-flow: dense;
+    gap: 12px;
     gap: clamp(.6rem, 1.5vw, 1rem);
 }
+/* A doboz magasságát maga a kép adja (a build pontosan 1:1-re / 2:1-re vágja),
+   így Safariban sem eshet össze 0 magasságúra. */
 .gallery__item {
-    position: relative; overflow: hidden; padding: 0; border: 0; cursor: zoom-in;
-    aspect-ratio: 1; align-self: stretch; border-radius: var(--radius-sm);
+    position: relative; display: block; width: 100%; min-width: 0;
+    overflow: hidden; padding: 0; border: 0; cursor: zoom-in;
+    border-radius: var(--radius-sm);
     background: var(--tint) center / cover;
+    -webkit-appearance: none; appearance: none;
 }
-.gallery__item--wide { grid-column: span 2; aspect-ratio: 2 / 1; }
-.gallery__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease), opacity .5s; }
+.gallery__item--wide { grid-column: span 2; }
+.gallery__item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease), opacity .5s; }
 .gallery__item::after {
-    content: ""; position: absolute; inset: 0;
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
     background: linear-gradient(0deg, rgba(28, 18, 16, .45), transparent 55%);
     opacity: 0; transition: opacity .35s;
 }
@@ -450,6 +456,8 @@ p + p { margin-top: 1rem; }
 
 .map { margin-top: 1.25rem; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #e8e2da; }
 .map iframe { display: block; width: 100%; height: 420px; border: 0; }
+.form-note { margin-top: .75rem; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+.form-note a { color: var(--rose); }
 
 /* ---------- Lábléc ---------- */
 .footer { background: #231c1a; color: #cbbdb6; padding-top: 4rem; }
