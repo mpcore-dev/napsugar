@@ -270,6 +270,15 @@ def main() -> int:
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
 
+    # Verziózás: ha a CSS/JS változik, új URL-t kap, így a Cloudflare és a
+    # telefonok gyorsítótára sem adhatja ki a régi változatot.
+    for asset in ("assets/style.css", "assets/app.js"):
+        digest = hashlib.sha1((ROOT / asset).read_bytes()).hexdigest()[:8]
+        if f'"{asset}"' not in html:
+            log(f"HIBA: nem találom a(z) {asset} hivatkozást az index.html-ben")
+            return 1
+        html = html.replace(f'"{asset}"', f'"{asset}?v={digest}"')
+
     # Képlista beírása az oldalba (nincs külön letöltés).
     data = json.dumps(media, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html, n = re.subn(r'(<script id="media" type="application/json">).*?(</script>)',

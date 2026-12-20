@@ -421,8 +421,9 @@
 
         items.forEach((it, i) => {
             const wide = it.thumb.w / it.thumb.h > 1.5;
-            const b = document.createElement('button');
-            b.type = 'button';
+            // Sima link (nem <button>): iPhone-on is biztosan működik, JS nélkül is megnyitja a képet.
+            const b = document.createElement('a');
+            b.href = it.full.src;
             b.className = 'gallery__item' + (wide ? ' gallery__item--wide' : '') + (i >= LIMIT ? ' is-hidden' : '');
             b.style.backgroundImage = `url("${it.thumb.lqip}")`;
             const img = makeImg(it.thumb, {
@@ -434,7 +435,7 @@
             z.className = 'gallery__zoom';
             z.innerHTML = '<svg class="icon"><use href="#i-zoom"/></svg>';
             b.append(img, z);
-            b.addEventListener('click', () => Lightbox.open(lbList, i));
+            b.addEventListener('click', (e) => { e.preventDefault(); Lightbox.open(lbList, i); });
             grid.appendChild(b);
             buttons.push({ b, img, it, i });
         });
